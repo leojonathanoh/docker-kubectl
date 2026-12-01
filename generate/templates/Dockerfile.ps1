@@ -18,6 +18,14 @@ RUN set -eux; \
 
 "@
 
+if ($VARIANT['_metadata']['components'].Count -gt 0) {
+@'
+RUN apk add --no-cache bats
+
+
+'@
+}
+
 $VARIANT['_metadata']['components'] | % {
     $component = $_
 

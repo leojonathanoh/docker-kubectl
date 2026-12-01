@@ -14,6 +14,8 @@ RUN set -eux; \
     sha512sum /usr/local/bin/kubectl | grep "^$SHA512 "; \
     kubectl version --client
 
+RUN apk add --no-cache bats
+
 RUN apk add --no-cache gettext-envsubst
 
 RUN apk add --no-cache git

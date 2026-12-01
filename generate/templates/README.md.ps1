@@ -26,8 +26,9 @@ $(
     }
 }) -join ''
 )
-- All variants are based on ``$( $VARIANTS | ? { $_['tag'] -notmatch '\bpwsh\b' } | Select-Object -First 1 | % { "$( $_['_metadata']['distro'] ):$( $_['_metadata']['distro_version'] )" })``, except ``pwsh`` variants.
+- All variants are based on ``$( $VARIANTS | ? { $_['tag'] -notmatch '\bpwsh\b' } | Select-Object -First 1 | % { "$( $_['_metadata']['distro'] ):$( $_['_metadata']['distro_version'] )" })``
 - ``pwsh`` variants contain pwsh 7.6, disabled telemetry, modules, and core cmdlets that make it easy to work with tests, environment variables, JSON, ssh, and YAML. At present, ``pwsh`` variants support fewer platforms, namely: ``$( $VARIANTS | ? { $_['_metadata']['components'] -contains 'pwsh' } | Select-Object -First 1 | % { $( $_['_metadata']['platforms'] -join ', ') } )``
+- All composite variants (i.e. with one or more tools) contain: ``bats``
 - At present, ``step`` variants support fewer platforms, namely: ``$( $VARIANTS | ? { $_['_metadata']['components'] -contains 'step' } | Select-Object -First 1 | % { $( $_['_metadata']['platforms'] -join ', ') } )``
 
 

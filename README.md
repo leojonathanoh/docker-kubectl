@@ -107,8 +107,9 @@ Dockerized `kubectl` with useful tools.
 | `:1.14.10-envsubst-git-jq-kustomize-sops-ssh-step-yq` | [View](variants/1.14.10-envsubst-git-jq-kustomize-sops-ssh-step-yq) |
 | `:1.14.10-git-pwsh-sops-step` | [View](variants/1.14.10-git-pwsh-sops-step) |
 
-- All variants are based on `alpine:3.24`, except `pwsh` variants.
+- All variants are based on `alpine:3.24`
 - `pwsh` variants contain pwsh 7.6, disabled telemetry, modules, and core cmdlets that make it easy to work with tests, environment variables, JSON, ssh, and YAML. At present, `pwsh` variants support fewer platforms, namely: `linux/amd64,linux/arm64`
+- All composite variants (i.e. with one or more tools) contain: `bats`
 - At present, `step` variants support fewer platforms, namely: `linux/386,linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64`
 
 ## Development
