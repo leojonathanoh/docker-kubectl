@@ -14,6 +14,8 @@ RUN set -eux; \
     sha512sum /usr/local/bin/kubectl | grep "^$SHA512 "; \
     kubectl version --client
 
+RUN apk add --no-cache bats
+
 RUN apk add --no-cache git
 
 # Disable telemetry for powershell 7.0.0 and above and .NET core: https://github.com/PowerShell/PowerShell/issues/16234#issuecomment-942139350
